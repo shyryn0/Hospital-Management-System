@@ -79,8 +79,14 @@ WSGI_APPLICATION = 'hospitalmanagement.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        # 'ENGINE': 'django.db.backends.sqlite3',
+        # 'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'hospital_db',      # имя вашей базы данных
+        'USER': 'postgres',     # пользователь PostgreSQL
+        'PASSWORD': '3412',# пароль пользователя
+        'HOST': 'localhost',        # или IP сервера
+        'PORT': '5432',             # стандартный порт PostgreSQL
     }
 }
 
@@ -109,13 +115,17 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+# Указываем ваш локальный часовой пояс
+TIME_ZONE = 'Asia/Almaty'
+# Вместо USE_TZ = True
+USE_TZ = False
+
+
+
 
 USE_I18N = True
 
 USE_L10N = True
-
-USE_TZ = True
 
 
 # Static files (CSS, JavaScript, Images)
